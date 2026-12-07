@@ -86,8 +86,16 @@ Current date and time: {current_dt}
     # Append current user message
     messages.append({"role": "user", "content": user_message})
 
+    MAX_RETRIES = 10
+    count = 0
+
     # Tool-calling loop
     while True:
+        if count > MAX_RETRIES:
+            return "I could not find the result, please try again."
+
+        count += 1
+        
         chat_completion = client.chat.completions.create(
             model="openai/gpt-oss-120b",
             temperature=0,

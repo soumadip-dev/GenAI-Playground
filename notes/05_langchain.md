@@ -151,6 +151,32 @@ Chat prompts typically organize input into three primary message roles:
 > - **`JsonOutputParser`:** Parses the LLM response as JSON. 📁 [`JSON Parser`](../python/03_langchain/03_output/02_output_parsers/02_json_parser.py)
 > - **`PydanticOutputParser`:** Parses the LLM response into a Pydantic model. 📁 [`Pydantic Parser`](../python/03_langchain/03_output/02_output_parsers/03_pydantic_parser.py)
 
+> [!NOTE]
+>
+> ### Streaming (`stream()`)
+>
+> Streaming allows us to receive and display the LLM's response **chunk by chunk** instead of waiting for the complete response.
+>
+> In LangChain, we can use the `.stream()` method to process and display the response incrementally. This is useful for building responsive applications such as chatbots, where users can see the answer as it is generated.
+>
+> Unlike `.invoke()`, which returns the complete response after generation, `.stream()` yields multiple chunks that can be processed as they arrive.
+>
+> **Example:**
+>
+> ```python
+> response = chain.stream({"query": user_query})
+>
+> for chunk in response:
+>     print(chunk, end="", flush=True)
+> ```
+>
+> **Key Difference:**
+>
+> - `invoke()` → Returns the complete response.
+> - `stream()` → Returns the response incrementally, chunk by chunk.
+>
+> 📁 [`Streaming`](../python/03_langchain/03_output/03_streaming.py)
+
 ---
 
 ### 3. Chains
@@ -408,3 +434,41 @@ Response
 > 📁 [`Context Management`](../python/03_langchain/06_context_management/main.py)
 
 ---
+
+### Agents
+
+An **agent** is an AI system that uses a language model (LLM) to decide which tools to call and when to call them to complete a given task.
+
+Unlike a simple chain, which follows a predefined sequence of steps, an agent can dynamically decide its next action based on the user's request and the results returned by tools.
+
+![Agent Workflow](./images/agent_image.png)
+
+**Agent = Model + Tools + Harness**
+
+- **Model:** Understands the user's request and decides what action to take.
+- **Tools:** Allow the agent to interact with external services, APIs, databases, or custom functions.
+- **Harness:** Manages the agent's execution loop, provides the right context, handles tool calls, and determines when the task is complete.
+
+#### Agent Execution Loop
+
+An agent generally follows an execution loop:
+
+1. **Request:** Receives the user's input.
+2. **Model:** Understands the request and decides whether a tool is needed.
+3. **Action:** Calls the appropriate tool if required.
+4. **Observation:** Receives the tool's result and passes it back to the model.
+5. **Result:** Generates the final response when the task is complete.
+
+This loop can repeat multiple times if the agent needs to use more than one tool.
+
+> LangChain provides `create_agent()` to create agents using a model and a list of tools.
+
+**Key Points:**
+
+- The model decides whether a tool is required.
+- Tools are called only when needed.
+- Tool results are passed back to the model.
+- The agent can call multiple tools before generating the final response.
+- If no tool is required, the model can respond directly.
+
+> 📁 [`Agent`](../python/03_langchain/07_agent.py)
