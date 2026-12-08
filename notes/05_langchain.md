@@ -463,12 +463,49 @@ This loop can repeat multiple times if the agent needs to use more than one tool
 
 > LangChain provides `create_agent()` to create agents using a model and a list of tools.
 
-**Key Points:**
+> 📁 [`Simple Agent`](../python/03_langchain/07_agent/01_simple_agent.py)
 
-- The model decides whether a tool is required.
-- Tools are called only when needed.
-- Tool results are passed back to the model.
-- The agent can call multiple tools before generating the final response.
-- If no tool is required, the model can respond directly.
+#### Agent Memory
 
-> 📁 [`Agent`](../python/03_langchain/07_agent.py)
+Agents can maintain conversation history using a **Checkpointer**.
+
+`InMemorySaver` stores conversation state in application memory.
+
+- `thread_id` identifies a conversation.
+- The same `thread_id` continues the previous conversation.
+- Different IDs maintain separate conversations.
+- Data is lost when the application stops.
+
+> 📁 [`Agent Memory`](../python/03_langchain/07_agent/02_agent_memory.py)
+
+#### Agent Middleware
+
+Middleware allows us to control and customize agent execution.
+
+Two commonly used middleware:
+
+**1. SummarizationMiddleware**
+
+- Summarizes older conversation messages when the token threshold is reached.
+- Keeps recent messages to manage context size.
+
+```python
+SummarizationMiddleware(
+    model=llm,
+    trigger=("tokens", 4000),      # Trigger summarization at 4000 tokens
+    keep=("messages", 20),         # Keep the latest 20 messages
+)
+```
+
+**2. PIIMiddleware**
+
+- Detects and handles Personally Identifiable Information (PII).
+- `redact`: Replaces sensitive information.
+- `mask`: Partially hides sensitive information.
+
+```python
+PIIMiddleware("email", strategy="redact", apply_to_input=True) # Completely redacts detected email addresses
+PIIMiddleware("credit_card", strategy="mask", apply_to_input=True) # Masks detected credit card numbers
+```
+
+> 📁 [`Agent Middleware`](../python/03_langchain/07_agent/03_agent_middleware.py)
