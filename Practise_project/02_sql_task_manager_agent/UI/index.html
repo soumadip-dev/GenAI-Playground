@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Todo Agent</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+
+  <style>
+    .markdown-content {
+      overflow-wrap: anywhere;
+      line-height: 1.7;
+    }
+
+    .markdown-content h1 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin: 1rem 0 0.5rem;
+    }
+
+    .markdown-content h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin: 1rem 0 0.5rem;
+    }
+
+    .markdown-content h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin: 0.8rem 0 0.4rem;
+    }
+
+    .markdown-content p {
+      margin: 0.5rem 0;
+    }
+
+    .markdown-content strong {
+      color: #f4f4f5;
+      font-weight: 700;
+    }
+
+    .markdown-content ul {
+      list-style: disc;
+      padding-left: 1.5rem;
+      margin: 0.6rem 0;
+    }
+
+    .markdown-content ol {
+      list-style: decimal;
+      padding-left: 1.5rem;
+      margin: 0.6rem 0;
+    }
+
+    .markdown-content li {
+      margin: 0.3rem 0;
+    }
+
+    .markdown-content code {
+      background: #27272a;
+      color: #c4b5fd;
+      padding: 0.15rem 0.35rem;
+      border-radius: 0.3rem;
+      font-size: 0.9em;
+    }
+
+    .markdown-content pre {
+      background: #09090b;
+      border: 1px solid #3f3f46;
+      border-radius: 0.6rem;
+      padding: 1rem;
+      margin: 0.8rem 0;
+      overflow-x: auto;
+    }
+
+    .markdown-content pre code {
+      background: transparent;
+      padding: 0;
+      color: #e4e4e7;
+    }
+
+    .markdown-content blockquote {
+      border-left: 3px solid #6366f1;
+      padding-left: 1rem;
+      color: #a1a1aa;
+      margin: 0.8rem 0;
+    }
+
+    .markdown-content a {
+      color: #a5b4fc;
+      text-decoration: underline;
+    }
+
+    .markdown-content hr {
+      border: 0;
+      border-top: 1px solid #3f3f46;
+      margin: 1rem 0;
+    }
+
+    .markdown-content table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.8rem 0;
+      font-size: 0.9rem;
+    }
+
+    .markdown-content th,
+    .markdown-content td {
+      border: 1px solid #3f3f46;
+      padding: 0.5rem;
+      text-align: left;
+    }
+
+    .markdown-content th {
+      background: #27272a;
+    }
+
+    textarea {
+      scrollbar-width: thin;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen bg-neutral-950 text-neutral-100 antialiased">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-10 border-b border-neutral-800 bg-neutral-950">
+    <div class="mx-auto flex max-w-3xl items-center justify-between px-4 py-3">
+
+      <div class="flex items-center gap-2.5">
+        <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-white">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5">
+            <rect x="3" y="3" width="18" height="18" rx="3" />
+            <path d="m8 12 2.5 2.5L16 9" />
+          </svg>
+        </div>
+
+        <div>
+          <h1 class="text-sm font-semibold text-white">Todo Agent</h1>
+          <p class="text-[11px] text-neutral-500">Personal task assistant</p>
+        </div>
+      </div>
+
+      <button id="clear-btn" type="button"
+        class="rounded-lg px-3 py-2 text-xs text-neutral-400 hover:bg-neutral-800 hover:text-white">
+        + New Chat
+      </button>
+
+    </div>
+  </header>
+
+
+  <!-- Main -->
+  <main class="mx-auto flex min-h-[calc(100vh-57px)] max-w-3xl flex-col px-4 pb-40 pt-6">
+
+    <!-- Welcome Screen -->
+    <section id="empty-state" class="my-auto flex flex-col items-center justify-center py-12 text-center">
+
+      <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-500/10 text-indigo-400">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+          stroke-linecap="round" stroke-linejoin="round" class="h-7 w-7">
+          <rect x="3" y="3" width="18" height="18" rx="3" />
+          <path d="M8 8h8M8 12h5M8 16h3" />
+          <path d="m15 15 1.5 1.5L20 13" />
+        </svg>
+      </div>
+
+      <h2 class="text-xl font-semibold tracking-tight text-white">
+        What needs to get done?
+      </h2>
+
+      <p class="mt-2 max-w-sm text-sm text-neutral-400">
+        Create tasks, track progress, and stay organized with your personal AI assistant.
+      </p>
+
+      <!-- Quick Actions -->
+      <div class="mt-7 flex max-w-xl flex-wrap justify-center gap-2">
+
+        <button type="button" data-prompt="Create a new task."
+          class="suggestion-chip rounded-lg border border-neutral-800 bg-neutral-900 px-3.5 py-2 text-xs text-neutral-300 hover:bg-neutral-800 hover:text-white">
+          + Create tasks
+        </button>
+
+        <button type="button" data-prompt="Show me all my tasks and their current progress."
+          class="suggestion-chip rounded-lg border border-neutral-800 bg-neutral-900 px-3.5 py-2 text-xs text-neutral-300 hover:bg-neutral-800 hover:text-white">
+          ✓ Task progress
+        </button>
+
+        <button type="button" data-prompt="Show me my pending and upcoming tasks."
+          class="suggestion-chip rounded-lg border border-neutral-800 bg-neutral-900 px-3.5 py-2 text-xs text-neutral-300 hover:bg-neutral-800 hover:text-white">
+          ◷ Stay organized
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- Chat Messages -->
+    <section id="chat-container" class="flex w-full flex-col gap-5">
+      <!-- Messages generated by script.js -->
+    </section>
+
+  </main>
+
+
+  <!-- Input Area -->
+  <footer class="fixed inset-x-0 bottom-0 border-t border-neutral-800 bg-neutral-950 px-4 py-4">
+
+    <div class="mx-auto max-w-3xl">
+
+      <div class="rounded-2xl border border-neutral-700 bg-neutral-900 p-3 focus-within:border-neutral-500">
+
+        <textarea id="input" rows="1" placeholder="Message your Todo Agent..." aria-label="Message your Todo Agent"
+          class="max-h-40 w-full resize-none overflow-y-auto bg-transparent px-2 py-1.5 text-sm leading-relaxed text-white outline-none placeholder:text-neutral-500"></textarea>
+
+        <div class="mt-2 flex items-center justify-between">
+
+          <span class="hidden px-2 text-[11px] text-neutral-500 sm:block">
+            Enter to send · Shift + Enter for new line
+          </span>
+
+          <button id="ask-btn" type="button" disabled
+            class="ml-auto flex cursor-pointer items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-40">
+
+            Send
+
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="h-4 w-4">
+              <path
+                d="M3.105 2.289a.75.75 0 0 0-.826.95l1.414 4.925A1.5 1.5 0 0 0 5.135 9.25h6.115a.75.75 0 0 1 0 1.5H5.135a1.5 1.5 0 0 0-1.442 1.086l-1.414 4.926a.75.75 0 0 0 .826.95 28.896 28.896 0 0 0 15.293-7.154.75.75 0 0 0 0-1.115A28.897 28.897 0 0 0 3.105 2.289Z" />
+            </svg>
+
+          </button>
+        </div>
+
+      </div>
+
+      <p class="mt-2 text-center text-[10px] text-neutral-600">
+        Todo Agent · Manage your tasks through natural conversation
+      </p>
+
+    </div>
+  </footer>
+
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>
