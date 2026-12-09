@@ -69,7 +69,7 @@ Here is how a practical implementation works step by step:
 - **2. Act & Observe:** The agent executes a Python tool, records the output, and feeds it back into Gemini.
 - **3. Finish:** Once sufficient context is gathered, Gemini exits the loop and synthesizes the final answer.
 
-> 📁 **Reference File:** [`React Pattern`](../python/01_llm_api_and_agents/09_react_agent.py)
+> 📁 **Reference File:** [`React Pattern`](../01_llm_api_and_agents/10_react_agent.py)
 
 ---
 
@@ -172,7 +172,7 @@ The important difference is that the agent does **not** continuously decide the 
 
 **Planner:** Decide the complete plan → Execute all selected tools → Generate answer.
 
-> 📁 **Reference File:** [`Planner Agent`](../python/01_llm_api_and_agents/10_planner_agent.py)
+> 📁 **Reference File:** [`Planner Agent`](../01_llm_api_and_agents/11_planner_agent.py)
 
 ---
 
@@ -279,7 +279,7 @@ The Research Agent follows four main stages:
 - **3. Analyze:** Gemini interprets the collected evidence and extracts findings, opportunities, and challenges.
 - **4. Recommend:** Gemini converts the analysis into practical recommendations, learning paths, and a final verdict.
 
-> 📁 **Reference File:** [`Research Agent`](../python/01_llm_api_and_agents/11_research_agent.py)
+> 📁 **Reference File:** [`Research Agent`](../01_llm_api_and_agents/12_research_agent.py)
 
 ---
 
@@ -361,7 +361,7 @@ The key idea is that the first generated response is treated as a **draft** that
 - **2. Critique:** Identify strengths, weaknesses, and specific improvements without rewriting the draft.
 - **3. Improve:** Use the original draft and reviewer feedback to generate an improved final response.
 
-> 📁 **Reference File:** [`Reflection Agent`](../python/01_llm_api_and_agents/12_reflection_agent.py)
+> 📁 **Reference File:** [`Reflection Agent`](../01_llm_api_and_agents/13_reflection_agent.py)
 
 ---
 
