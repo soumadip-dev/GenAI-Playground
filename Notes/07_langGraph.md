@@ -1,3 +1,15 @@
+# **LangChain vs LangGraph**
+
+| **LangChain**                                                       | **LangGraph**                                                    |
+| ------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| Mainly used to build **linear workflows** (step-by-step execution). | Used to build **graph-based workflows** with branches and loops. |
+| Loops and retries need to be handled manually.                      | Supports loops and retries as a built-in part of the workflow.   |
+| Data is passed between steps manually.                              | All nodes can share and update a common state.                   |
+| Workflows generally run from start to finish.                       | Workflows can pause, save their state, and resume later.         |
+| Best for simple tasks and single-pass pipelines.                    | Best for complex AI agents and multi-agent systems.              |
+
+---
+
 # LangGraph Basics
 
 - **Graph:** The entire workflow, combining all nodes and edges.
@@ -67,4 +79,4 @@ graph TD
 ```
 
 conditionalrouting/dynamic routing
-how does ai choose what path to take 
+how does ai choose what path to take
