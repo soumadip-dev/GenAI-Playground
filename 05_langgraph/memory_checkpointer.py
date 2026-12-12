@@ -34,7 +34,8 @@ class ChatState(BaseModel):
 # Define chatbot node
 def chat_bot(state: ChatState):
     response = llm.invoke(state.messages)
-    return {"messages": [response]}
+    state.messages = [response]
+    return state
 
 
 # Build Graph
